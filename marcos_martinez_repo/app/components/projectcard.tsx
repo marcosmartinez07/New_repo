@@ -13,7 +13,7 @@ import {
   SiGithub 
 } from "react-icons/si";
 
-const TECH_ICONS = {
+const TECH_ICONS: Record<string, React.ReactNode> = {
   "Next.js": <SiNextdotjs className="text-white" />,
   "TypeScript": <SiTypescript className="text-[#3178C6]" />,
   "PostgreSQL": <SiPostgresql className="text-[#4169E1]" />,
@@ -22,7 +22,17 @@ const TECH_ICONS = {
   "Tailwind": <SiTailwindcss className="text-[#06B6D4]" />,
 };
 
-const ProjectCard = ({ title, category, description, tags, link, github, size = "small" }) => {
+interface ProjectCardProps {
+  title: string;
+  category: string;
+  description: string;
+  tags: string[];
+  link?: string;
+  github?: string;
+  size?: "small" | "large";
+}
+
+const ProjectCard = ({ title, category, description, tags, link, github, size = "small" }: ProjectCardProps) => {
   const cardRef = useRef(null);
   const imageRef = useRef(null);
 

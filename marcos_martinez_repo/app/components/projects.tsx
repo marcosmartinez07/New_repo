@@ -5,11 +5,11 @@ import gsap from "gsap";
 import ProjectCard from "./projectcard";
 
 
-
 const ProjectsGrid = () => {
-  const sectionRef = useRef(null);
+  const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!sectionRef.current) return;
     const cards = sectionRef.current.querySelectorAll(".group");
     gsap.fromTo(cards, 
       { opacity: 0, y: 30 },
@@ -33,7 +33,7 @@ const ProjectsGrid = () => {
       description: "Módulo de NestJS para bloqueo de IPs y gestión avanzada de JWT con políticas de reintento.",
       tags: ["NestJS", "TypeScript", "PostgreSQL"],
       github: "#",
-      size: "large",
+      size: "large" as "small" | "large",
       link: "https://github.com/marcosmartinez07/Secure-app-pay-Backend"
       
 
@@ -44,7 +44,7 @@ const ProjectsGrid = () => {
       description: "Plataforma personalizada construida con Next.js y Sanity.io, optimizada para SEO y carga rápida de imágenes.",
       tags: ["Next.js", "Sanity", "Tailwind"],
       github: "#",
-      size: "small",
+      size: "small" as "small" | "large",
       link: "https://project-ky1ug.vercel.app"
     },
     {
@@ -53,10 +53,10 @@ const ProjectsGrid = () => {
     description: "CRUD básico de productos con persistencia en tiempo real en la nube, utilizando Firebase SDK para la gestión de datos.",
     tags: ["Firebase", "Express", "Vercel"],
     github: "https://github.com/marcosmartinez07/Pre_Entrega_Node_JS.git", // Ajusta si este link o el de abajo corresponden a este proyecto
-    size: "small",
+    size: "small" as "small" | "large",
     link: "https://github.com/marcosmartinez07/Pre_Entrega_Node_JS.git"
 }
-  ];
+  ] ;
 
   return (
     <section id="projects" ref={sectionRef} className="py-24 px-6 max-w-[64rem] mx-auto">

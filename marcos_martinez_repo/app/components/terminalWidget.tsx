@@ -29,12 +29,17 @@ const TerminalWidget = ({ commands = ["initializing_core_v3...", "connecting..."
 
     // Motor de la Dona optimizado
     let A = 0, B = 0;
-    let frameId;
+    
+    // 1. Inicializamos frameId en 0 para que infiera tipo 'number'
+    let frameId = 0;
 
     const renderFrame = () => {
-      let b = []; let z = [];
+      // 2. Tipamos los arrays b (string) y z (number) para que TS no chille
+      const b: string[] = []; 
+      const z: number[] = [];
+      
       A += 0.05; B += 0.02;
-      let cA = Math.cos(A), sA = Math.sin(A), cB = Math.cos(B), sB = Math.sin(B);
+      const cA = Math.cos(A), sA = Math.sin(A), cB = Math.cos(B), sB = Math.sin(B);
       
       for (let k = 0; k < 1760; k++) { 
         b[k] = k % 80 === 79 ? "\n" : " "; 
@@ -42,16 +47,17 @@ const TerminalWidget = ({ commands = ["initializing_core_v3...", "connecting..."
       }
       
       for (let j = 0; j < 6.28; j += 0.07) {
-        let ct = Math.cos(j), st = Math.sin(j);
+        const ct = Math.cos(j), st = Math.sin(j);
         for (let i = 0; i < 6.28; i += 0.02) {
-          let sp = Math.sin(i), cp = Math.cos(i), h = ct + 2, 
-              D = 1 / (sp * h * sA + st * cA + 5), t = sp * h * cA - st * sA;
-          let x = Math.floor(40 + 30 * D * (cp * h * cB - t * sB)), 
-              y = Math.floor(12 + 15 * D * (cp * h * sB + t * cB)), 
-              o = x + 80 * y,
-              N = Math.floor(8 * ((st * sA - sp * ct * cA) * cB - sp * ct * sA - st * cA - cp * ct * sB));
+          const sp = Math.sin(i), cp = Math.cos(i), h = ct + 2, 
+                D = 1 / (sp * h * sA + st * cA + 5), t = sp * h * cA - st * sA;
+          const x = Math.floor(40 + 30 * D * (cp * h * cB - t * sB)), 
+                y = Math.floor(12 + 15 * D * (cp * h * sB + t * cB)), 
+                o = x + 80 * y,
+                N = Math.floor(8 * ((st * sA - sp * ct * cA) * cB - sp * ct * sA - st * cA - cp * ct * sB));
           if (y < 22 && y >= 0 && x >= 0 && x < 79 && D > z[o]) { 
-            z[o] = D; b[o] = ".,-~:;=!*#$@"[N > 0 ? N : 0]; 
+            z[o] = D; 
+            b[o] = ".,-~:;=!*#$@"[N > 0 ? N : 0]; 
           }
         }
       }

@@ -4,7 +4,15 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { Briefcase, Calendar } from "lucide-react";
 
-const ExperienceWidget = ({ title, company, period, description, techs }) => {
+interface ExperienceWidgetProps {
+  title: string;
+  company: string;
+  period: string;
+  description: string;
+  techs: string[]; // Un array de strings para las tecnologías
+}
+
+const ExperienceWidget = ({ title, company, period, description, techs } : ExperienceWidgetProps) => {
   const widgetRef = useRef(null);
   const iconRef = useRef(null);
 

@@ -8,26 +8,30 @@ import ExperienceWidget from "./experienceWidget";
 
 
 const ExperienceGrid = () => {
-  const containerRef = useRef(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Animación de entrada para los widgets
-    const widgets = containerRef.current.children;
-    gsap.fromTo(widgets, 
-      { y: 50, opacity: 0 }, 
-      { 
-        y: 0, 
-        opacity: 1, 
-        duration: 0.8, 
-        stagger: 0.2, 
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top 80%",
-        }
+  // 1. Cláusula de guarda: si por alguna razón la ref es null, salimos temprano
+  if (!containerRef.current) return;
+
+  // 2. Ahora TypeScript sabe con 100% de certeza que containerRef.current existe
+  const widgets = containerRef.current.children;
+
+  gsap.fromTo(widgets, 
+    { y: 50, opacity: 0 }, 
+    { 
+      y: 0, 
+      opacity: 1, 
+      duration: 0.8, 
+      stagger: 0.2, 
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: containerRef.current, // También seguro acá
+        start: "top 80%",
       }
-    );
-  }, []);
+    }
+  );
+}, []);
 
   const experiences = [
     {

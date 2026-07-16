@@ -4,7 +4,15 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { Home, Briefcase, Code, Mail, FileText } from "lucide-react";
 
-const DockItem = ({ icon: Icon, label, onClick }) => {
+const DockItem = ({ 
+  icon: Icon, 
+  label, 
+  onClick 
+}: { 
+  icon: React.ElementType; 
+  label: string; 
+  onClick?: () => void; 
+}) => {
   const itemRef = useRef(null);
 
   const onMouseEnter = () => {
@@ -47,7 +55,7 @@ const DockItem = ({ icon: Icon, label, onClick }) => {
 
 const Dock = () => {
   // Función simple para scroll (puedes mejorarla con ScrollToPlugin de GSAP)
-  const scrollTo = (id) => {
+  const scrollTo = (id: any) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };

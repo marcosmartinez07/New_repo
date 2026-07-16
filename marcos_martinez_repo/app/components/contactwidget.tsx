@@ -22,7 +22,7 @@ const ContactWidget = () => {
   const [isSending, setIsSending] = useState(false);
   const buttonRef = useRef(null);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e:any) => {
     e.preventDefault();
     setIsSending(true);
     
