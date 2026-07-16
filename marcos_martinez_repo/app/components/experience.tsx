@@ -32,11 +32,11 @@ const ExperienceGrid = () => {
   const experiences = [
     {
       title: "Full Stack Developer",
-      company: "@Tech_Startup",
-      period: "2024 - PRESENT",
-      description: "Liderazgo en el desarrollo de microservicios utilizando NestJS y optimización de bases de datos PostgreSQL bajo demanda.",
+      company: "ORT Argentina",
+      period: " 8/03 - 12/11",
+      description: "Liderazgo en el desarrollo Padel club  utilizando NestJS y optimización de bases de datos PostgreSQL bajo demanda.",
       techs: ["NestJS", "Next.js", "Docker", "PostgreSQL"],
-      size: "large" // Este widget será más ancho
+      size: "large"
     },
     {
       title: "Backend Intern",
@@ -47,10 +47,10 @@ const ExperienceGrid = () => {
       size: "small"
     },
     {
-      title: "Freelance Dev",
-      company: "@Self_Employed",
+      title: "Ux/UI Developer",
+      company: "Maimonides",
       period: "2022 - 2023",
-      description: "Desarrollo de landing pages optimizadas y portfolios integrando APIs de terceros como Brevo.",
+      description: "Competencia donde desarrolle prototipos en figma, mediante relevamientos de encuestas y entrevistas a usuarios, para luego presentar un prototipo funcional de elegida.",
       techs: ["React", "GSAP", "Tailwind"],
       size: "small"
     }

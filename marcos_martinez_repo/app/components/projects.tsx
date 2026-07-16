@@ -28,36 +28,40 @@ const ProjectsGrid = () => {
 
   const projects = [
     {
-      title: "Portfolio Fotografía",
-      category: "Full Stack / Design",
-      description: "Plataforma personalizada construida con Next.js y Sanity.io, optimizada para SEO y carga rápida de imágenes.",
-      tags: ["Next.js", "Sanity", "Tailwind", "Framer"],
-      github: "#",
-      size: "large"
-    },
-    {
       title: "Auth Security Shield",
       category: "Backend / Security",
       description: "Módulo de NestJS para bloqueo de IPs y gestión avanzada de JWT con políticas de reintento.",
       tags: ["NestJS", "TypeScript", "PostgreSQL"],
       github: "#",
-      size: "small"
+      size: "large",
+      link: "https://github.com/marcosmartinez07/Secure-app-pay-Backend"
+      
+
     },
     {
-      title: "Calculus Engine",
-      category: "Mathematics / Web",
-      description: "Visualizador interactivo de polinomios de Taylor y derivadas parciales usando Three.js.",
-      tags: ["Three.js", "React", "Math.js"],
+      title: "Portfolio Fotografía",
+      category: "Design",
+      description: "Plataforma personalizada construida con Next.js y Sanity.io, optimizada para SEO y carga rápida de imágenes.",
+      tags: ["Next.js", "Sanity", "Tailwind"],
       github: "#",
-      size: "small"
-    }
+      size: "small",
+      link: "https://project-ky1ug.vercel.app"
+    },
+    {
+    title: "Cloud Product Manager",
+    category: "Web Development",
+    description: "CRUD básico de productos con persistencia en tiempo real en la nube, utilizando Firebase SDK para la gestión de datos.",
+    tags: ["Firebase", "Express", "Vercel"],
+    github: "https://github.com/marcosmartinez07/Pre_Entrega_Node_JS.git", // Ajusta si este link o el de abajo corresponden a este proyecto
+    size: "small",
+    link: "https://github.com/marcosmartinez07/Pre_Entrega_Node_JS.git"
+}
   ];
 
   return (
     <section id="projects" ref={sectionRef} className="py-24 px-6 max-w-[64rem] mx-auto">
       <div className="flex flex-col mb-12">
         <h2 className="text-4xl font-bold text-white mb-2 italic">Proyectos_</h2>
-        <p className="text-gray-500 font-mono text-sm">// Seleccionados cuidadosamente</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

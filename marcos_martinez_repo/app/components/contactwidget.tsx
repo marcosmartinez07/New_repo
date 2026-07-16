@@ -53,18 +53,18 @@ const ContactWidget = () => {
             </h3>
             
             <div className="flex flex-col gap-6">
-              <a href="https://github.com/tu-usuario" target="_blank" className="flex items-center gap-4 text-gray-400 hover:text-white transition-all group">
+              <a href="https://github.com/marcosmartinez07" target="_blank" className="flex items-center gap-4 text-gray-400 hover:text-white transition-all group">
                 <div className="p-3 bg-white/5 rounded-2xl group-hover:bg-emerald-500/10 group-hover:text-emerald-500 transition-all duration-300">
                   <IconGithub />
                 </div>
-                <span className="font-mono text-sm tracking-tight">/tu-usuario</span>
+                <span className="font-mono text-sm tracking-tight">marcosmartinez07</span>
               </a>
 
-              <a href="https://linkedin.com/in/tu-nombre" target="_blank" className="flex items-center gap-4 text-gray-400 hover:text-white transition-all group">
+              <a href="https://linkedin.com/in/marcos-paul-martinez-del-franco-9ba8b3395/" target="_blank" className="flex items-center gap-4 text-gray-400 hover:text-white transition-all group">
                 <div className="p-3 bg-white/5 rounded-2xl group-hover:bg-[#0A66C2]/20 group-hover:text-[#0A66C2] transition-all duration-300">
                   <IconLinkedin />
                 </div>
-                <span className="font-mono text-sm tracking-tight">/in/tu-perfil</span>
+                <span className="font-mono text-sm tracking-tight">Marcos Martinez</span>
               </a>
             </div>
           </div>

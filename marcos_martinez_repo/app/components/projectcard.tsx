@@ -94,9 +94,9 @@ const ProjectCard = ({ title, category, description, tags, link, github, size = 
       {/* Contenido principal */}
       <div className="p-8 pt-4 flex-1 flex flex-col justify-between">
         <div>
-          <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-emerald-400 transition-colors duration-300">
+          <a href={link} target="_blank" className="text-2xl font-bold text-white mb-3 group-hover:text-emerald-400 transition-colors duration-300">
             {title}
-          </h3>
+          </a>
           <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3 font-medium">
             {description}
           </p>
